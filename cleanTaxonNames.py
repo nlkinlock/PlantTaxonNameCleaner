@@ -1593,7 +1593,9 @@ rownum_final = len(taxa_final)
 if rownum_init - rownum_final > 0:
     dup_taxa = taxa.loc[taxa.duplicated(subset = dup_cols)]['OriginalName']
     dup_taxa = dup_taxa.tolist()
-    print("\n", rownum_init - rownum_final, "duplicate rows removed\n\t", ', '.join(dup_taxa))
+    if len(dup_taxa) > subset_len:
+        dup_taxa_samp = random.sample(dup_taxa, subset_len)
+    print("\n", rownum_init - rownum_final, "duplicate rows removed\n\t", ', '.join(dup_taxa_samp))
 # save output
 taxa_final = taxa_final[cols_save]
 fileoutput = [filename, "_TextCleaned_", datetime.now().strftime("%Y%m%d"), ".csv"]
